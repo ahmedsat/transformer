@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "medjool-harvest-report": "تقرير حصاد المجدول موسم 2026.xlsx",
+    "store-entry": "Store entry 2026.xlsx"
+  },
+  "outputs": {
+    "data": "data.json"
+  },
+  "transforms": [
+    { "name": "printf", "args": ["Hello, %s!\n", "World"] },
+    {
+      "name": "read-cell",
+      "args": ["medjool-harvest-report", "FINAL TOTAL", "A1"],
+      "returns": ["Ret"]
+    }
+  ]
+}
