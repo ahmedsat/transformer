@@ -1,17 +1,23 @@
 {
-  "inputs": {
-    "medjool-harvest-report": "تقرير حصاد المجدول موسم 2026.xlsx",
-    "store-entry": "Store entry 2026.xlsx"
-  },
-  "outputs": {
-    "data": "data.json"
-  },
+  "inputs": [
+    {
+      "name": "medjool-harvest-report",
+      "path": "تقرير حصاد المجدول موسم 2026.xlsx"
+    },
+    { "name": "store-entry", "path": "Store entry 2026.xlsx" }
+  ],
+  "outputs": [{ "name": "data", "path": "data.json" }],
   "transforms": [
     { "name": "printf", "args": ["Hello, %s!\n", "World"] },
     {
       "name": "read-cell",
       "args": ["medjool-harvest-report", "FINAL TOTAL", "A1"],
       "returns": ["Ret"]
+    },
+    {
+      "name": "filter",
+      "args": ["store-entry", "اضافة", "C", "=", "30107", "A"],
+      "returns": ["dates"]
     }
   ]
 }
